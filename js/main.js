@@ -269,7 +269,20 @@
     var cs = w.getComputedStyle(el), livre = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), larg = s.getBoundingClientRect().width;
     if (livre > 0 && larg > livre) el.style.setProperty('--rod-fit', (livre / larg * 0.98).toFixed(4));
   }
-  function liga(tudo) { referencias(); revela(tudo); ajustaNome(); mede(); pinta(); }
+  // no celular as abas do índice têm a mesma largura (a pílula desliza de coluna em coluna): a largura sai do rótulo
+  // mais longo depois que a fonte chega, com 18 px de respiro de cada lado e nunca menos que os 112 px do desenho
+  // ("ATENDIMENTOS" encostava na borda da pílula, 21/12). No computador o índice é uma lista e a pílula some
+  function ajustaPil() {
+    var t = idx && idx.querySelector('.idx-trilho'), pil = t && t.querySelector('.idx-pil');
+    if (!t || !pil) return;
+    if (w.getComputedStyle(pil).display === 'none') { t.style.removeProperty('--pil'); return; }
+    var maior = 0, r = d.createRange();
+    for (var i = 0; i < elos.length; i++) { r.selectNodeContents(elos[i]); maior = Math.max(maior, r.getBoundingClientRect().width); }
+    var largura = Math.max(112, Math.ceil(maior + 36));
+    if (t.style.getPropertyValue('--pil') !== largura + 'px') t.style.setProperty('--pil', largura + 'px');
+  }
+
+  function liga(tudo) { referencias(); revela(tudo); ajustaNome(); ajustaPil(); mede(); pinta(); }
   liga();
 
   // pré-visualização do painel: os dados chegam por postMessage (só da mesma origem) e a página é montada de novo
@@ -313,7 +326,7 @@
   }
 
   w.addEventListener('scroll', pede, { passive: true });
-  w.addEventListener('resize', function () { ajustaNome(); mede(); pede(); });
-  w.addEventListener('load', function () { ajustaNome(); mede(); pede(); });
-  if (d.fonts && d.fonts.ready && d.fonts.ready.then) d.fonts.ready.then(function () { ajustaNome(); mede(); pede(); });
+  w.addEventListener('resize', function () { ajustaNome(); ajustaPil(); mede(); pede(); });
+  w.addEventListener('load', function () { ajustaNome(); ajustaPil(); mede(); pede(); });
+  if (d.fonts && d.fonts.ready && d.fonts.ready.then) d.fonts.ready.then(function () { ajustaNome(); ajustaPil(); mede(); pede(); });
 })();

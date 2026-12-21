@@ -19,7 +19,7 @@ window.LK_DADOS = {
     linha: 'Biomédica esteta · Harmonização facial',
     local: 'Itajaí · Timbó · SC',
     registro: 'CRBM 012706',
-    retrato: { src: 'assets/retrato.webp', largura: 843, altura: 1212, enquadramento: 'meio-corpo', alt: 'Raisa Gomes sorrindo, de jaleco branco sobre blusa magenta, com uma seringa e um frasco nas mãos.' }
+    retrato: { src: 'assets/retrato.webp', largura: 1008, altura: 1212, enquadramento: 'meio-corpo', alt: 'Raisa Gomes sorrindo, de jaleco branco sobre blusa magenta, com uma seringa e um frasco nas mãos.' }
   },
   principal: {
     visivel: true,
