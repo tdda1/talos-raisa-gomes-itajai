@@ -63,7 +63,7 @@ window.LK_DADOS = {
     },
     {
       id: 'onde', tipo: 'agenda', visivel: true, indice: 'Onde',
-      etiqueta: 'Onde', titulo: 'Onde eu *atendo.*',
+      etiqueta: 'Endereços', titulo: 'Onde eu *atendo.*',
       itens: [
         { rotulo: 'Itajaí · SC', valor: 'R. Dr. Nereu Ramos, 197' },
         { rotulo: 'Timbó · SC', valor: 'Endereço pelo WhatsApp' }
@@ -76,7 +76,7 @@ window.LK_DADOS = {
     },
     {
       id: 'redes', tipo: 'redes', visivel: true,
-      etiqueta: 'Redes', titulo: 'Onde me *acompanhar.*',
+      etiqueta: 'Redes', titulo: 'Me acompanhe',
       itens: [
         { rede: 'Instagram', endereco: '@dra.raisagomesbiomedica', seguidores: '', link: 'https://www.instagram.com/dra.raisagomesbiomedica/' },
         { rede: 'TikTok', endereco: '@raisa.gomes2', seguidores: '', link: 'https://www.tiktok.com/@raisa.gomes2' }

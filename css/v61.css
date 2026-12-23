@@ -1,0 +1,94 @@
+/* Raisa v6.1 · ajustes de 23/12
+   - logo: a foto da parede com a pedra estendida embaixo (os dois fios inteiros); o topo, cortado na foto, se dissolve na pedra;
+     a logo desce e o selo de prévia não encosta mais nela. Continua a foto real: nada redesenhado
+   - a marca d'água "draraisa" recortada das artes dela, uma vez, grande e clara, no fundo do Sobre mim
+   - a seta fina em curva da arte do microagulhamento no lugar do círculo
+   - fecho com a voz das legendas dela; rodapé próprio, com o nome uma vez só */
+
+:root{
+  --logo-h:calc(var(--logo-w) * .6327);
+  --logo-desce:40px;
+  --txt-h:calc(var(--logo-h) + var(--logo-desce) + 184px);
+  --seta-r:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 22'%3E%3Cpath d='M2 17C9 6 21 4 30 10M27.3 4.6 30 10 24 9.6' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+}
+
+/* ---------- logo ---------- */
+.ab-placa{margin-top:var(--logo-desce)}
+.ab-logo{
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 17%,#000 86%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 17%,#000 86%,transparent 100%)}
+
+/* ---------- marca d'água no Sobre mim ---------- */
+#sobre{isolation:isolate}
+#sobre::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:rgba(255,255,255,.62);
+  -webkit-mask:url("../assets/draraisa.png") 50% 74%/min(118%,640px) auto no-repeat;
+  mask:url("../assets/draraisa.png") 50% 74%/min(118%,640px) auto no-repeat}
+html[data-modo="escuro"] #sobre::before{background:rgba(232,205,184,.07)}
+
+/* ---------- a seta em curva ---------- */
+.vai,.serv .vai,html[data-modo="escuro"] .serv .vai,.dest .vai{width:34px;height:22px;border-radius:0;box-shadow:none;
+  background:var(--brilho);-webkit-mask:var(--seta-r) center/contain no-repeat;mask:var(--seta-r) center/contain no-repeat;
+  transition:transform .5s var(--ease)}
+.serv .vai{background:var(--bronze-b)}
+html[data-modo="escuro"] .serv .vai{background:var(--bronze-a)}
+.vai::before,.serv .vai::before,html[data-modo="escuro"] .serv .vai::before,.dest .vai::before{display:none}
+@media (hover:hover){a:hover>.vai,a:hover .vai{transform:translateX(4px)}}
+a:active .vai,a:focus-visible .vai{transform:translateX(4px)}
+
+/* ---------- fecho ---------- */
+.cf-r-tit,html[data-destaque] .cf-r-tit{max-width:15ch;margin:0 auto;font:300 clamp(34px,9.4vw,44px)/1.12 var(--sans);letter-spacing:0;text-transform:none;text-align:center;color:var(--tinta)}
+.cf-r-txt{max-width:30ch;margin:18px auto 0;font:400 17px/1.5 var(--sans);text-align:center;color:var(--apoio)}
+.cf-r-seta{display:block;width:96px;height:56px;margin:14px auto -8px calc(50% - 10px);overflow:visible;
+  fill:none;stroke:var(--bronze-b);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+html[data-modo="escuro"] .cf-r-seta{stroke:var(--bronze-a)}
+.cf-r-seta+.cf-bt{margin-top:10px}
+
+/* ---------- rodapé ---------- */
+.rod-r{padding-top:clamp(40px,7vh,72px);text-align:center}
+.rod-r-fio{display:block;width:120px;height:1px;margin:0 auto 26px;background:linear-gradient(90deg,transparent,var(--bronze-a) 30%,var(--bronze-b) 70%,transparent)}
+.rod-r p{margin:0 auto;padding:0 var(--lado);max-width:38ch}
+.rod-r-nome{font:500 16px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--tinta)}
+.rod-r-dado{margin-top:8px!important;font:400 15px/1.5 var(--sans);color:var(--apoio)}
+.rod-r-nota{margin-top:18px!important;font:400 14px/1.5 var(--sans);color:var(--apoio)}
+.rod-r-fim{margin-top:14px!important;font:400 14px/1.4 var(--sans);color:var(--apoio)}
+/* o vão entre o botão do fecho e o rodapé menor */
+html[data-secoes="abertas"] .cf{padding-bottom:clamp(36px,6vh,56px)}
+.rod-r{padding-top:clamp(28px,4vh,40px)}
+/* no escuro a foto clara da parede não pode virar um retângulo: as bordas somem mais devagar */
+html[data-modo="escuro"] .ab-logo{
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 18%,#000 84%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 18%,#000 84%,transparent 100%)}
+/* tela larga (celular deitado e computador): a foto da parede cobre a largura toda, sem borda reta no meio */
+@media (min-aspect-ratio:1/1){
+  .ab::before{background-size:auto,cover;background-position:0 0,50% 0}
+  html[data-modo="escuro"] .ab::before{background-size:auto,auto,cover;background-position:0 0,0 0,50% 0}
+}
+
+/* v6.2 · o cartão abre o conteúdo, sem levar ao WhatsApp */
+.serv-d{display:block}
+summary.serv{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+summary.serv::-webkit-details-marker{display:none}
+summary.serv::marker{content:""}
+summary.serv:focus-visible{outline:2px solid var(--bronze-b);outline-offset:4px}
+.serv .vai{transition:transform .4s var(--ease)}
+.serv-d[open] .serv .vai{transform:rotate(90deg)}
+@media (hover:hover){.serv-d:not([open]) summary.serv:hover .vai{transform:translateX(4px)}}
+.serv-mais{margin:0;padding:0 0 18px;max-width:46ch;font:300 16px/1.55 var(--sans);color:var(--apoio)}
+.servs-duvida{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin-top:22px;padding:0;
+  font:500 16px/1.3 var(--sans);letter-spacing:.04em;color:var(--tinta);text-decoration:underline;
+  text-decoration-color:var(--bronze-b);text-underline-offset:6px;text-decoration-thickness:1px;border-radius:0}
+.servs-duvida .vai{width:30px;height:20px;background:var(--bronze-b)}
+html[data-modo="escuro"] .servs-duvida .vai{background:var(--bronze-a)}
+html[data-modo="escuro"] .servs-duvida{text-decoration-color:var(--bronze-a)}
+
+/* v6.3 · rodapé: o recuo lateral é o da coluna, não o da página (no computador o --lado comia o texto inteiro) */
+.rod-r p{padding:0 clamp(20px,5.5vw,28px)}
+/* v6.3 · vãos: antes de "Onde eu atendo" e antes do fecho, no ritmo das outras seções */
+#sobre{padding-bottom:clamp(8px,1.6vh,16px)}
+#redes{padding-bottom:clamp(8px,1.6vh,16px)}
+#falar{padding-top:clamp(48px,8vh,72px)}
+/* v6.3 · o trilho não soma recuo depois de "Onde eu atendo": o vão até o fecho fica no ritmo das outras seções */
+.trilho{padding-bottom:0}
+#falar{padding-top:clamp(40px,5.2vh,56px)}
+@media (min-width:900px){#falar{padding-top:64px}}

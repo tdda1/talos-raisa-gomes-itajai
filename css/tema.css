@@ -80,3 +80,31 @@ html{font-synthesis-style:none}
    texto das artes, para ler sem esforço */
 .sobre-ab,.sobre-dest{font-family:var(--sans);font-weight:300;letter-spacing:0}
 .rede-v{font-family:var(--sans);font-weight:400;letter-spacing:0}
+
+/* Forma própria (trava de 23/12): o arco do nicho na parede de pedra, curvo em cima e quase reto embaixo */
+:root{--forma:20px 20px 4px 4px;--forma-barra:20px 20px 4px 4px;--forma-aba:16px 16px 3px 3px;--forma-p:6px 6px 2px 2px}
+/* sem a cursiva, a palavra mais longa de um título ("acompanhar.") vai na Cinzel em caixa alta e passa de 320 px:
+   abaixo de 360 px os títulos de seção descem para 38 px */
+@media (max-width:359.98px){h2{font-size:38px}}
+
+/* Montagem própria por seção (trava de 23/12: nenhuma composição de título repetida entre seções).
+   Atendimentos: à esquerda, etiqueta com um traço antes. Vídeos: sem etiqueta, à direita e menor. Sobre: etiqueta e
+   título dentro do fio vertical. Onde: centralizada, com a etiqueta embaixo do título, entre dois traços. Redes: sem etiqueta e sem ponto, sobre um fio
+   que cruza a coluna. Fale comigo: a de 48 px com o anel, como já era */
+html[data-dist] #atendimentos>.etq,html[data-dist] #atendimentos>h2{text-align:left}
+html[data-dist] #atendimentos>.etq{display:flex;align-items:center;gap:12px}
+#atendimentos>.etq::before{content:"";flex:none;width:28px;height:1px;background:currentColor}
+html[data-dist] #videos>.etq,html[data-dist] #redes>.etq{display:none}
+html[data-dist] #videos>h2{text-align:right;font-size:34px;margin-top:0}
+html[data-dist] #sobre>.etq,html[data-dist] #sobre>h2{text-align:left;border-left:2px solid var(--realce);padding-left:16px}
+html[data-dist] #sobre>.etq{padding-bottom:8px}
+html[data-dist] #sobre>h2{margin-top:0;padding-bottom:2px;font-size:36px}
+html[data-dist] #redes>h2{text-align:left;font-size:30px;margin-top:0;padding-top:18px;border-top:1px solid var(--apoio)}
+html[data-dist] #onde{display:flex;flex-direction:column}
+html[data-dist] #onde>*{order:3}
+html[data-dist] #onde>h2{order:1;font-size:40px;margin-bottom:12px}
+html[data-dist] #onde>.etq{order:2;display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:26px}
+#onde>.etq::before,#onde>.etq::after{content:"";flex:none;width:20px;height:1px;background:currentColor}
+html[data-dist] #atendimentos>.servs-acao{text-align:left}
+/* "Microagulhamento" na Cinzel em caixa alta tem 237 px a 22 px e a caixa do nome, em 320, tem 197: quebrava no meio */
+@media (max-width:359.98px){.serv-nome{font-size:18px;line-height:1.25}}
