@@ -1,260 +1,50 @@
-<!doctype html>
-<html lang="pt-BR" data-modo="claro" data-fundo="grao" data-secoes="abertas" data-dist="centrada" data-destaque>
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Raisa Gomes | Biomédica esteta · Página de links</title>
-<meta name="description" content="Raisa Gomes, biomédica esteta em Itajaí e Timbó (SC): harmonização e estética facial e corporal, agendamento pelo WhatsApp e redes.">
-<meta name="theme-color" content="#2A1C16">
-<!-- PRÉVIA: fora dos buscadores -->
-<meta name="robots" content="noindex, nofollow">
-<meta property="og:type" content="profile">
-<meta property="og:locale" content="pt_BR">
-<meta property="og:site_name" content="Raisa Gomes">
-<meta property="og:title" content="Raisa Gomes | Biomédica esteta">
-<meta property="og:description" content="Biomédica esteta · Harmonização facial">
-<meta property="og:image" content="https://tdda1.github.io/talos-raisa-gomes-itajai/assets/og.jpg">
-<meta property="og:url" content="https://tdda1.github.io/talos-raisa-gomes-itajai/">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Sacramento:wght@400&display=swap" rel="stylesheet">
-<!-- antes da primeira pintura:
-     (1) a versão escolhida, clara ou escura (a escura é a padrão); ?modo=claro ou ?modo=escuro mostra uma versão só
-         naquela visita, sem guardar a escolha no aparelho (para fotografar e revisar);
-     (2) carregamento + vinheta, uma vez por sessão: nas visitas seguintes a página abre direto.
-         Não tocam com ?sem-vinheta nem com endereço de seção (#). Com movimento reduzido, só um apagar de 0,5 s.
-         A subida do nome espera as fontes, no máximo 1,2 s.
-     Sem este script não há vinheta: a abertura aparece direto. -->
-<script>(function(d){try{var q=location.search.match(/[?&]modo=(claro|escuro)\b/),m=q?q[1]:localStorage.getItem("l04-modo");if(m==="escuro"||m==="claro")d.setAttribute("data-modo",m)}catch(e){}
-try{if(location.search.indexOf("sem-vinheta")>-1||location.hash.length>1)return;var v=null;try{v=sessionStorage.getItem("l04-vinheta")}catch(e){}if(v==="1")return;try{sessionStorage.setItem("l04-vinheta","1")}catch(e){}d.className+=" vin-on"+(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?" vin-calma":"");var ok=function(){d.className+=" fontes"};try{Promise.race([document.fonts.load("500 40px 'Cinzel'"),new Promise(function(r){setTimeout(r,1200)})]).then(ok,ok)}catch(e){ok()}}catch(e){}})(document.documentElement);</script>
-<link rel="preload" as="image" href="assets/logo-parede-v61.webp" type="image/webp">
-<link rel="preload" as="image" href="assets/retrato.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="css/base.css?v=d49580e7">
-<link rel="stylesheet" href="css/tema.css?v=68bc716b">
-<link rel="stylesheet" href="css/v6.css?v=600">
-<link rel="stylesheet" href="css/v61.css?v=632">
-<!-- sem JavaScript tudo funciona, menos a troca de versão (o botão some); carregamento e vinheta não existem -->
-<noscript><style>.modo,.vin{display:none!important}</style></noscript>
-</head>
-<body>
-
-<!-- a seta (desenho escolhido pelo tema; no hover e no foco o traço cresce e a ponta avança) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="i-seta" viewBox="0 0 32 12" overflow="visible">
-    <circle cx="3" cy="6" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/>
-    <path d="M7 6H22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" style="transform-origin:7px 6px;transform:scaleX(var(--seta-s,1))"/>
-    <path d="M21 2.6 27 6l-6 3.4z" fill="currentColor" style="transform:translateX(var(--seta-x,0px))"/>
-  </symbol>
-</svg>
-
-<!-- CARREGAMENTO + VINHETA (uma vez por sessão): o nome sobe de dentro da máscara, o contador e a barra mostram o
-     progresso real; depois o anel de luz se desenha em volta do nome e a cortina sobe abrindo a página.
-     "Pular" ou qualquer toque, tecla ou rolagem leva direto à página. A abertura já está pintada atrás. -->
-<div class="vin" id="vin">
-  <svg class="vin-anel" viewBox="0 0 200 200" fill="none" aria-hidden="true"><circle class="vin-aro" cx="100" cy="100" r="96" pathLength="1" transform="rotate(-90 100 100)"/></svg>
-  <div class="vin-txt" aria-hidden="true">
-    <div class="vin-nome"><span>Raisa Gomes</span></div>
-    <div class="vin-sub"><span>Biomédica esteta</span></div>
-  </div>
-  <div class="vin-base" aria-hidden="true"><span class="vin-num" id="vin-num">0</span><i class="vin-barra"><b id="vin-barra"></b></i></div>
-  <button class="vin-pular" id="vin-pular" type="button">Pular</button>
-</div>
-
-<a class="pular" href="#links">Pular para o conteúdo</a>
-
-<!-- fios verticais: quase invisíveis, somem nas pontas e ocupam a tela inteira -->
-<div class="fios" aria-hidden="true"></div>
-
-<!-- TOPO: transparente e sem caixa; a etiqueta fixa de PRÉVIA numa ponta e o ícone de versão na outra -->
-<div class="topo" id="topo-bar">
-  <span class="previa">PRÉVIA</span>
-  <button class="ic modo" id="modo" type="button" aria-label="Mudar para a versão clara">
-    <svg class="i-lua" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a7.6 7.6 0 1 0 10.2 10.2Z"/></svg>
-    <svg class="i-sol" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg>
-  </button>
-</div>
-
-<div class="col">
-<!-- O conteúdo da coluna é gerado a partir dos dados da página (não edite à mão entre os marcadores).
-     É a versão publicada: a página abre montada, sem depender de JavaScript. -->
-<!-- lk:inicio -->
-<header class="ab" id="topo" style="--fig-r:0.8317">
-  <h1 class="ab-placa"><img class="ab-logo" src="assets/logo-parede-v61.webp" alt="Raisa Gomes, biomédica esteta" width="980" height="620" decoding="async" fetchpriority="high"></h1>
-  <div class="ab-cena">
-    <div class="conj">
-      <div class="anel-mov" id="anel" aria-hidden="true"><i class="anel"></i></div>
-      <div class="disco"><div class="ab-par" id="par"><div class="ab-masc">
-        <img class="ab-fig" src="assets/retrato.webp" alt="Raisa Gomes sorrindo, de jaleco branco sobre blusa magenta, com uma seringa e um frasco nas mãos." width="1008" height="1212" decoding="async" fetchpriority="high">
-      </div></div></div>
-    </div>
-  </div>
-  <div class="ab-txt">
-    <p class="ab-local">Itajaí · Timbó · SC</p>
-    <a class="bt ab-bt" href="https://wa.me/5547988487416?text=Ol%C3%A1%2C%20Raisa!%20Vim%20pela%20sua%20p%C3%A1gina%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Agendar pelo WhatsApp <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
-    <a class="ver" href="#links">Ver os links <i aria-hidden="true"></i></a>
-  </div>
-</header>
-
-<main id="links" tabindex="-1">
-<div class="trilho">
-
-<section class="sec tom-b" id="atendimentos" aria-labelledby="t-atendimentos">
-  <span class="etq rv">Atendimentos</span>
-  <h2 class="rv tit" id="t-atendimentos"><span class="pal"><span style="--i:0">Rosto</span></span> <span class="pal"><span style="--i:1">e</span></span> <span class="pal"><span style="--i:2"><em>corpo.</em></span></span></h2>
-  <p class="tipo servs-acao rv">Toque em cada um para saber mais</p>
-  <ul class="servs">
-    <li class="rv">
-      <details class="serv-d">
-        <summary class="serv"><strong class="serv-nome">Harmonização facial</strong>
-        <span class="serv-txt">Equilíbrio entre os traços, com naturalidade.</span>
-        <i class="vai" aria-hidden="true"></i></summary>
-        <p class="serv-mais">Um conjunto de procedimentos planejado a partir dos seus traços, para equilibrar o rosto sem mudar quem você é. Começa por uma avaliação, em que a gente decide junto o que faz sentido.</p>
-      </details>
-    </li>
-    <li class="rv">
-      <details class="serv-d">
-        <summary class="serv"><strong class="serv-nome">Toxina botulínica</strong>
-        <span class="serv-txt">Suaviza as linhas de expressão.</span>
-        <i class="vai" aria-hidden="true"></i></summary>
-        <p class="serv-mais">Aplicada em pontos da testa, entre as sobrancelhas e ao redor dos olhos, relaxa os músculos que marcam as linhas de expressão. O resultado aparece em poucos dias.</p>
-      </details>
-    </li>
-    <li class="rv">
-      <details class="serv-d">
-        <summary class="serv"><strong class="serv-nome">Preenchimento labial</strong>
-        <span class="serv-txt">Contorno e volume na medida certa.</span>
-        <i class="vai" aria-hidden="true"></i></summary>
-        <p class="serv-mais">Com ácido hialurônico, devolve contorno, hidratação e volume aos lábios, sempre na proporção do seu rosto.</p>
-      </details>
-    </li>
-    <li class="rv">
-      <details class="serv-d">
-        <summary class="serv"><strong class="serv-nome">Microagulhamento</strong>
-        <span class="serv-txt">Estimula o colágeno e melhora a textura da pele.</span>
-        <i class="vai" aria-hidden="true"></i></summary>
-        <p class="serv-mais">Pequenas perfurações controladas estimulam a pele a produzir colágeno. Ajuda nas marcas de acne, nos poros dilatados e na textura irregular.</p>
-      </details>
-    </li>
-    <li class="rv">
-      <details class="serv-d">
-        <summary class="serv"><strong class="serv-nome">Estética facial</strong>
-        <span class="serv-txt">Pele limpa, tratada e cuidada.</span>
-        <i class="vai" aria-hidden="true"></i></summary>
-        <p class="serv-mais">Limpeza de pele e tratamentos para manter a pele saudável, com um protocolo pensado para o seu tipo de pele.</p>
-      </details>
-    </li>
-    <li class="rv">
-      <details class="serv-d">
-        <summary class="serv"><strong class="serv-nome">Estética corporal</strong>
-        <span class="serv-txt">Cuidado com o contorno e a firmeza do corpo.</span>
-        <i class="vai" aria-hidden="true"></i></summary>
-        <p class="serv-mais">Protocolos para o contorno, a firmeza e a textura do corpo, indicados depois de uma avaliação.</p>
-      </details>
-    </li>
-  </ul>
-  <a class="servs-duvida rv" href="https://wa.me/5547988487416?text=Ol%C3%A1%2C%20Raisa!%20Vim%20pela%20sua%20p%C3%A1gina%20e%20tenho%20uma%20d%C3%BAvida%20sobre%20um%20tratamento." target="_blank" rel="noopener">Tirar uma dúvida pelo WhatsApp <i class="vai" aria-hidden="true"></i></a>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#e8cfbb"><meta name="color-scheme" content="only light">
+<title>Raisa Gomes, biomédica esteta em Itajaí e Timbó</title><meta name="description" content="Agendamento, endereços e conteúdos da biomédica esteta Raisa Gomes, CRBM 012706. Itajaí e Timbó, SC.">
+<meta property="og:type" content="profile"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://tdda1.github.io/talos-raisa-gomes-itajai/"><meta property="og:title" content="Raisa Gomes, biomédica esteta"><meta property="og:description" content="Agendamento, endereços e conteúdos, tudo em um só lugar. Itajaí e Timbó, SC."><meta property="og:image" content="https://tdda1.github.io/talos-raisa-gomes-itajai/img/link.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Raisa Gomes, de jaleco branco e blusa magenta, sorri"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icone.webp">
+<link rel="preload" href="f/marca.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="f/playfair.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="f/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className='js chega'</script>
+<link rel="stylesheet" href="pagina.css?v=3"></head><body>
+<main>
+<section class="abre" id="inicio">
+ <span class="marca" aria-hidden="true"><i style="--n:0">d</i><i style="--n:1">r</i><i style="--n:2">a</i><br><i style="--n:3">r</i><i style="--n:4">a</i><i style="--n:5">i</i><i style="--n:6">s</i><i style="--n:7">a</i></span>
+ <picture><img src="img/abre.webp" width="1500" height="1858" alt="Raisa Gomes, de jaleco branco e blusa magenta, sorri para a câmera" fetchpriority="high"></picture>
+ <div><h1>Raisa Gomes</h1><p><span>Biomédica esteta, CRBM&nbsp;012706</span> <span>Itajaí e Timbó, SC</span></p></div>
 </section>
 
-<section class="sec lado-d" id="videos" aria-labelledby="t-videos">
-  <span class="etq rv">No Instagram</span>
-  <h2 class="rv tit" id="t-videos"><span class="pal"><span style="--i:0">Minha</span></span> <span class="pal"><span style="--i:1"><em>história.</em></span></span></h2>
-  <ul class="videos">
-    <li class="rv">
-      <a class="video" href="https://www.instagram.com/reel/DggRIF3ir6o/" target="_blank" rel="noopener">
-        <span class="mini"><img src="assets/reel-comecei.webp" alt="" width="360" height="450" loading="lazy" decoding="async"></span>
-        <span class="video-txt"><span class="tipo">Instagram · Reel</span><strong class="video-nome">Eu comecei do zero, por isso, sempre agradeço a Deus por cada conquista.</strong></span>
-        <i class="vai" aria-hidden="true"></i>
-      </a>
-    </li>
-  </ul>
+<section class="links" id="links">
+ <h2>Escolha por onde começar</h2>
+ <ul>
+<li><a href="https://wa.me/5547988487416?text=Ol%C3%A1%2C%20Raisa%21%20Vim%20pela%20sua%20p%C3%A1gina%20e%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o."><span class="cena"><i aria-hidden="true">d</i><img data-src="img/l1.webp" loading="lazy" decoding="async" width="640" height="876" alt=""></span><span class="t"><b>Agendar avaliação</b><span>Pelo WhatsApp</span></span></a></li>
+<li><a href="https://www.instagram.com/dra.raisagomesbiomedica/"><span class="cena"><i aria-hidden="true">r</i><img data-src="img/l2.webp" loading="lazy" decoding="async" width="760" height="760" alt="" style="--x:-8%"></span><span class="t"><b>Instagram</b><span>@dra.raisagomes<wbr>biomedica</span></span></a></li>
+<li><a href="https://www.tiktok.com/@raisa.gomes2"><span class="cena"><i aria-hidden="true">a</i><img data-src="img/l3.webp" loading="lazy" decoding="async" width="489" height="421" alt="" style="--h:80%"></span><span class="t"><b>TikTok</b><span>@raisa.gomes2</span></span></a></li>
+<li><a href="https://www.google.com/maps/search/?api=1&amp;query=Raisa%20Gomes%20Harmoniza%C3%A7%C3%A3o%20Est%C3%A9tica%20Facial%20Avan%C3%A7ada%20Itaja%C3%AD"><span class="cena"><i aria-hidden="true">r</i><img data-src="img/l4.webp" loading="lazy" decoding="async" width="573" height="724" alt=""></span><span class="t"><b>Itajaí</b><span>Rua Dr. Nereu Ramos, 197, Centro</span></span></a></li>
+<li><a href="https://wa.me/5547988487416?text=Ol%C3%A1%2C%20Raisa%21%20Vim%20pela%20sua%20p%C3%A1gina%20e%20quero%20o%20endere%C3%A7o%20de%20Timb%C3%B3."><span class="cena"><i aria-hidden="true">a</i><img data-src="img/l5.webp" loading="lazy" decoding="async" width="466" height="839" alt="" style="--h:98%"></span><span class="t"><b>Timbó</b><span>Endereço pelo WhatsApp</span></span></a></li>
+<li><a href="https://www.instagram.com/reel/DggRIF3ir6o/"><span class="cena"><i aria-hidden="true">i</i><img data-src="img/l6.webp" loading="lazy" decoding="async" width="640" height="644" alt="" style="--h:84%"></span><span class="t"><b>Eu comecei do zero</b><span>Vídeo no Instagram</span></span></a></li>
+<li><a href="https://www.instagram.com/p/Dfh7BqtCggl/"><span class="cena"><i aria-hidden="true">s</i><img data-src="img/l7.webp" loading="lazy" decoding="async" width="640" height="934" alt=""></span><span class="t"><b>Para que serve o microagulhamento</b><span>No Instagram</span></span></a></li>
+<li><a href="https://www.instagram.com/p/Df-li3-iLej/"><span class="cena"><i aria-hidden="true">a</i><img data-src="img/l8.webp" loading="lazy" decoding="async" width="451" height="571" alt=""></span><span class="t"><b>Ser biomédica</b><span>No Instagram</span></span></a></li>
+ </ul>
 </section>
 
-<section class="sec tom-b" id="sobre" aria-labelledby="t-sobre">
-  <span class="etq rv">Sobre mim</span>
-  <h2 class="rv tit sobre-tit" id="t-sobre"><span class="pal"><span style="--i:0">Cuidar</span></span> <span class="pal"><span style="--i:1">de</span></span> <span class="pal"><span style="--i:2"><em>pessoas.</em></span></span></h2>
-  <p class="sobre-ab rv">Ser biomédica é poder cuidar de pessoas, valorizar a beleza de cada uma e fazer parte de momentos tão especiais.</p>
-  <p class="sobre-txt rv">Foram mais de 16 anos cuidando de pessoas até perceber que esse cuidado poderia ganhar uma nova forma. A estética chegou, os sonhos cresceram e um novo capítulo começou.</p>
-  <p class="sobre-dest rv">Hoje, sigo fazendo o que sempre fez sentido pra mim: cuidar de pessoas. Só que de um jeito diferente.</p>
-  <p class="sobre-at rv"><i aria-hidden="true"></i>Atendo em Itajaí e Timbó (SC).</p>
+<section class="vida">
+ <img data-src="img/b1.webp" loading="lazy" decoding="async" width="720" height="740" alt="Raisa de perfil, com blusa cor de terracota">
+ <div><h2>Antes da estética, a enfermagem</h2>
+ <blockquote class="le">“Foram mais de 16 anos cuidando de pessoas até perceber que esse cuidado poderia ganhar uma nova forma.”</blockquote>
+ <blockquote class="le">“Hoje, sigo fazendo o que sempre fez sentido pra mim: cuidar de pessoas. Só que de um jeito diferente.”</blockquote></div>
 </section>
 
-<section class="sec lado-d" id="onde" aria-labelledby="t-onde">
-  <span class="etq rv">Endereços</span>
-  <h2 class="rv tit" id="t-onde"><span class="pal"><span style="--i:0">Onde</span></span> <span class="pal"><span style="--i:1">eu</span></span> <span class="pal"><span style="--i:2"><em>atendo.</em></span></span></h2>
-  <div class="agenda painel rv">
-    <dl class="ag-linhas">
-      <div><dt>Itajaí&nbsp;·&nbsp;SC</dt><dd>R. Dr. Nereu Ramos, 197</dd></div>
-      <div><dt>Timbó&nbsp;·&nbsp;SC</dt><dd>Endereço pelo WhatsApp</dd></div>
-    </dl>
-    <p class="ag-end">Raisa Gomes · Harmonização &amp; Estética Facial Avançada · R. Dr. Nereu Ramos, 197, Centro, Itajaí (SC)</p>
-    <a class="bt ag-bt" href="https://wa.me/5547988487416?text=Ol%C3%A1%2C%20Raisa!%20Vim%20pela%20sua%20p%C3%A1gina%20e%20queria%20o%20endere%C3%A7o%20e%20os%20hor%C3%A1rios%20de%20Timb%C3%B3." target="_blank" rel="noopener">Pedir o endereço de Timbó <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
-    <a class="ag-mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Raisa%20Gomes%20Harmoniza%C3%A7%C3%A3o%20Est%C3%A9tica%20Facial%20Avan%C3%A7ada%20Itaja%C3%AD" target="_blank" rel="noopener">Como chegar em Itajaí</a>
-  </div>
+<section class="boca">
+ <h2>“Quem disse que preenchimento labial é sinônimo de bocão?”</h2>
+ <svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 168C90 168 150 166 205 150C290 124 352 44 426 40C462 38 478 62 500 62C522 62 538 38 574 40C648 44 710 124 795 150C850 166 910 168 1000 168M205 150C300 158 390 142 448 146C474 148 486 158 500 158C514 158 526 148 552 146C610 142 700 158 795 150M205 150C286 212 380 268 500 268C620 268 714 212 795 150"/></svg>
+ <blockquote class="le">“Às vezes, um detalhe no contorno, uma definição a mais ou um pequeno ajuste nas proporções já fazem toda a diferença… respeitando o formato e as características de cada rosto.”</blockquote>
+ <p class="faz">Harmonização facial, toxina botulínica, preenchimento labial, microagulhamento, estética facial e estética corporal.</p>
 </section>
 
-<section class="sec tom-b" id="redes" aria-labelledby="t-redes">
-  <span class="etq rv">Redes</span>
-  <h2 class="rv tit" id="t-redes"><span class="pal"><span style="--i:0">Me</span></span> <span class="pal"><span style="--i:1">acompanhe</span></span></h2>
-  <ul class="redes">
-    <li class="rv">
-      <a class="rede" href="https://www.instagram.com/dra.raisagomesbiomedica/" target="_blank" rel="noopener">
-        <span class="rede-v">@dra.raisagomesbiomedica</span>
-        <span class="rede-n">Instagram</span>
-        <i class="vai" aria-hidden="true"></i>
-      </a>
-    </li>
-    <li class="rv">
-      <a class="rede" href="https://www.tiktok.com/@raisa.gomes2" target="_blank" rel="noopener">
-        <span class="rede-v">@raisa.gomes2</span>
-        <span class="rede-n">TikTok</span>
-        <i class="vai" aria-hidden="true"></i>
-      </a>
-    </li>
-  </ul>
+<section class="fim">
+ <div><h2>Vem conversar comigo</h2><p>“A gente avalia com calma, eu te explico tudo e vemos o que faz mais sentido pra você.”</p><a href="https://wa.me/5547988487416?text=Ol%C3%A1%2C%20Raisa%21%20Vim%20pela%20sua%20p%C3%A1gina%20e%20quero%20conversar%20com%20voc%C3%AA.">Chamar a Raisa no WhatsApp</a></div>
+ <img data-src="img/b2.webp" loading="lazy" decoding="async" width="1079" height="1080" alt="Raisa de blazer branco, sorrindo de leve">
 </section>
-
-<nav class="idx" id="idx" aria-label="Partes da página">
-  <div class="idx-trilho">
-    <i class="idx-pil" aria-hidden="true"></i>
-    <a href="#topo" data-sec="topo"><i></i><span>Início</span></a>
-    <a href="#links" data-sec="links"><i></i><span>Links</span></a>
-    <a href="#atendimentos" data-sec="atendimentos"><i></i><span>Atendimentos</span></a>
-    <a href="#videos" data-sec="videos"><i></i><span>Vídeos</span></a>
-    <a href="#sobre" data-sec="sobre"><i></i><span>Sobre</span></a>
-    <a href="#onde" data-sec="onde"><i></i><span>Onde</span></a>
-    <a href="#redes" data-sec="redes"><i></i><span>Redes</span></a>
-  </div>
-</nav>
-
-</div>
-
-<section class="cf lado-d" id="falar" aria-labelledby="t-falar">
-  <h2 class="rv cf-tit cf-r-tit" id="t-falar">Vamos planejar os seus cuidados?</h2>
-  <p class="cf-r-txt rv">Me chama aqui que a gente avalia o que é ideal para você.</p>
-  <svg class="cf-r-seta rv" viewBox="0 0 120 70" aria-hidden="true"><path d="M6 10C40 4 86 14 104 54M94.3 47 104 54 105.2 42.1"/></svg>
-  <a class="bt cf-bt rv" href="https://wa.me/5547988487416?text=Ol%C3%A1%2C%20Raisa!%20Vim%20pela%20sua%20p%C3%A1gina%20e%20quero%20planejar%20os%20meus%20cuidados." target="_blank" rel="noopener">Me chama no WhatsApp <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
-</section>
-
 </main>
-
-<footer class="rod rod-r">
-  <i class="rod-r-fio" aria-hidden="true"></i>
-  <p class="rod-r-nome">Raisa Gomes · Biomédica esteta</p>
-  <p class="rod-r-dado">CRBM 012706 · Itajaí e Timbó (SC)</p>
-  <p class="rod-r-nota">Página de apresentação. Só vira oficial com a aprovação dela.</p>
-  <p class="rod-r-fim">© 2026</p>
-</footer>
-
-<!-- lk:fim -->
-</div>
-
-<script src="js/dados.js?v=543d3923" defer></script>
-<script src="js/monta.js?v=7402ae42" defer></script>
-<script src="js/main.js?v=3d047e17" defer></script>
-</body>
-</html>
+<footer><span>Raisa Gomes, biomédica esteta</span><span>CRBM 012706</span><span>Fotos e frases: Raisa Gomes</span></footer>
+<script src="pagina.js?v=1"></script></body></html>
